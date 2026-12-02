@@ -33,12 +33,12 @@ button{font:inherit;border:0;cursor:pointer}
 <video id="vid" playsinline webkit-playsinline muted autoplay></video>
 <img id="photo" alt="">
 <canvas id="gl"></canvas>
-<div id="top"><div id="msg">مرحباً! اسحبي التمساح بإصبعك ليلف 🐊</div></div>
+<div id="top"><div id="msg">اسحبي التمساح بإصبعك عشان يلف 360° 🐊</div></div>
 <div id="bar">
   <button id="pick" type="button">📷 صوّري بكاميرا الموبايل</button>
   <button id="flip" class="round" type="button" style="display:none" aria-label="قلب الكاميرا">🔄</button>
   <button id="shot" type="button" aria-label="التقاط صورة">📸</button>
-  <button id="spin" class="round" type="button" aria-label="إيقاف الدوران">⏸️</button>
+  
   <button id="start" type="button">📷 افتحي الكاميرا</button>
 </div>
 <input id="file" type="file" accept="image/*" capture="environment" style="display:none">
@@ -143,7 +143,7 @@ function build(im){
   shadow.rotation.x=-Math.PI/2;shadow.position.y=-H/2*scale-0.25;scene.add(shadow);
   baseH=H*scale;resize();loaded=true;
 }
-var loaded=false,baseH=2.7,zoom=1,auto=true,ang=0.5,pauseUntil=0,last=performance.now();
+var loaded=false,baseH=2.7,zoom=1,auto=false,ang=0.5,pauseUntil=0,last=performance.now();
 function resize(){var w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
   // fit 4.2 wide object (plus rotation margin) into view
   var fovV=cam.fov*Math.PI/180,needW=4.5/ (Math.tan(fovV/2)*2*cam.aspect),needH=3.6/(Math.tan(fovV/2)*2);
@@ -160,11 +160,11 @@ var pts={},pd=0,lx=0;
 glc.addEventListener('pointerdown',function(e){glc.setPointerCapture(e.pointerId);pts[e.pointerId]=e;lx=e.clientX;pauseUntil=1e12;});
 glc.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=e;var k=Object.keys(pts);
   if(k.length>=2){var a=pts[k[0]],b=pts[k[1]],dd=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pd){zoom=Math.min(2.2,Math.max(0.5,zoom*dd/pd));resize();}pd=dd;}
-  else{ang+=(e.clientX-lx)*0.012;lx=e.clientX;}});
+  else{ang+=(e.clientX-lx)*0.016;lx=e.clientX;}});
 function up(e){delete pts[e.pointerId];pd=0;if(!Object.keys(pts).length)pauseUntil=performance.now()+1800;lx=e.clientX;}
 glc.addEventListener('pointerup',up);glc.addEventListener('pointercancel',up);
 glc.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.min(2.2,Math.max(0.5,zoom*(e.deltaY<0?1.08:0.93)));resize();},{passive:false});
-$('spin').onclick=function(){auto=!auto;pauseUntil=0;this.textContent=auto?'⏸️':'▶️';};
+
 // camera
 var stream=null,facing='environment',usingVideo=false,mirror=false;
 function stopStream(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
@@ -186,7 +186,7 @@ function startCam(){
     mirror=(st.facingMode==='user')||(facing==='user'&&st.facingMode!=='environment');
     vid.style.transform=mirror?'scaleX(-1)':'none';
     $('start').style.display='none';$('shot').style.display='inline-block';$('flip').style.display='inline-block';$('pick').style.display='none';
-    say('التمساح قدامك! اضغطي 📸 لتصوير. اسحبي ليلف، وبإصبعين تكبّري.');
+    say('التمساح قدامك! اضغطي 📸 لتصوير. اسحبي بإصبعك ليلف، وبإصبعين تكبّري.');
   }).catch(function(e){
     var n=e&&e.name;
     if(n==='NotAllowedError'||n==='SecurityError')showFallback('الكاميرا مش مسموحة. من إعدادات المتصفح اسمحي للكاميرا وجربي تاني، أو استخدمي زر التصوير ده.');
