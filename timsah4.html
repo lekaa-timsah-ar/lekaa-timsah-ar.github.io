@@ -151,7 +151,7 @@ function build(im){
   shadow.rotation.x=-Math.PI/2;shadow.position.y=-H/2*scale-0.25;scene.add(shadow);
   baseH=H*scale;resize();loaded=true;
 }
-var loaded=false,baseH=2.7,zoom=1,auto=false,ang=0.5,pauseUntil=0,last=performance.now();
+var loaded=false,baseH=2.7,zoom=1,auto=false,ang=0,pauseUntil=0,last=performance.now();
 function resize(){var w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
   // fit 4.2 wide object (plus rotation margin) into view
   var fovV=cam.fov*Math.PI/180,needW=4.5/ (Math.tan(fovV/2)*2*cam.aspect),needH=3.6/(Math.tan(fovV/2)*2);
