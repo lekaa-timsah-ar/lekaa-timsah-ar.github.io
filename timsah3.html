@@ -164,9 +164,11 @@ function frame(now){requestAnimationFrame(frame);var dt=Math.min(0.05,(now-last)
   renderer.render(scene,cam);}
 requestAnimationFrame(frame);resize();
 // touch: one finger moves the crocodile (up / down / sideways), two fingers pinch-zoom and twist to rotate
-var pts={},pd=0,pa=null,lx=0,ly=0;
+var pts={},pd=0,pa=null,lx=0,ly=0,DRAG_GAIN=1.25;
 function pxToWorld(){return 2*Math.tan(cam.fov*Math.PI/360)*cam.position.z/window.innerHeight;}
 function viewHalf(){var vh=2*Math.tan(cam.fov*Math.PI/360)*cam.position.z;return [vh*cam.aspect*0.5,vh*0.5];}
+// one-finger drag can take the crocodile anywhere on the page: its centre may reach
+// the very top, the very bottom and both side edges of the screen (it can never leave the page)
 function clampOff(){var h=viewHalf();offX=Math.max(-h[0],Math.min(h[0],offX));offY=Math.max(-h[1],Math.min(h[1],offY));}
 function pair(){var k=Object.keys(pts);return k.length>=2?[pts[k[0]],pts[k[1]]]:null;}
 glc.addEventListener('pointerdown',function(e){try{glc.setPointerCapture(e.pointerId)}catch(_){}pts[e.pointerId]=e;lx=e.clientX;ly=e.clientY;pauseUntil=1e12;
@@ -178,7 +180,7 @@ glc.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e
     var aa=Math.atan2(p[1].clientY-p[0].clientY,p[1].clientX-p[0].clientX);
     if(pa!==null){var da=aa-pa;while(da>Math.PI)da-=Math.PI*2;while(da<-Math.PI)da+=Math.PI*2;ang+=da;}
     pa=aa;clampOff();}
-  else{var w=pxToWorld();offX+=(e.clientX-lx)*w;offY-=(e.clientY-ly)*w;lx=e.clientX;ly=e.clientY;clampOff();}
+  else{var w=pxToWorld()*DRAG_GAIN;offX+=(e.clientX-lx)*w;offY-=(e.clientY-ly)*w;lx=e.clientX;ly=e.clientY;clampOff();}
   if(e.cancelable)e.preventDefault();});
 function up(e){delete pts[e.pointerId];pd=0;pa=null;var k=Object.keys(pts);
   if(k.length===1){lx=pts[k[0]].clientX;ly=pts[k[0]].clientY;}
