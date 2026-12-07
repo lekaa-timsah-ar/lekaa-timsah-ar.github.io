@@ -147,8 +147,9 @@ function build(im){
   // soft ground shadow
   var sc=document.createElement('canvas');sc.width=sc.height=128;var sx=sc.getContext('2d');
   var g=sx.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=g;sx.fillRect(0,0,128,128);
-  shadow=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
-  shadow.rotation.x=-Math.PI/2;shadow.position.y=-H/2*scale-0.25;shadowY0=shadow.position.y;scene.add(shadow);
+  // soft contact shadow as a camera-facing sprite, so it stays under the crocodile wherever it is moved
+  shadow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+  shadow.scale.set(4.2,1.15,1);shadow.position.set(0,-H/2*scale-0.22,-0.5);shadowY0=shadow.position.y;scene.add(shadow);
   baseH=H*scale;resize();loaded=true;
 }
 var loaded=false,baseH=2.7,zoom=1,auto=false,ang=0.5,offX=0,offY=0,shadowY0=0,pauseUntil=0,last=performance.now();
@@ -160,7 +161,7 @@ window.addEventListener('resize',resize);window.addEventListener('orientationcha
 function frame(now){requestAnimationFrame(frame);var dt=Math.min(0.05,(now-last)/1000);last=now;
   if(loaded){if(auto&&now>pauseUntil)ang+=dt*Math.PI*2/7;
     group.rotation.y=ang;group.position.x=offX;group.position.y=offY+Math.sin(now/700)*0.08;
-    var s=1-0.12*Math.abs(Math.sin(ang));shadow.scale.set(s,s,s);shadow.position.x=offX;shadow.position.y=shadowY0+offY;}
+    var s=1-0.12*Math.abs(Math.sin(ang));shadow.scale.set(4.2*s,1.15*s,1);shadow.position.x=offX;shadow.position.y=shadowY0+offY;}
   renderer.render(scene,cam);}
 requestAnimationFrame(frame);resize();
 // touch: one finger moves the crocodile (up / down / sideways), two fingers pinch-zoom and twist to rotate
