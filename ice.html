@@ -136,14 +136,14 @@ function addObj(im){
 loadTex().then(addObj).catch(function(){say('تعذر تحميل الصورة. تأكدي من الإنترنت وأعيدي تحميل الصفحة.');});
 function clampY(){
   if(!obj)return;
-  var lim=Math.max(visH*0.5-visH*0.02,0.4);
+  var lim=Math.max(visH*0.42,0.4);
   if(obj.base.y>lim)obj.base.y=lim;
   if(obj.base.y<-lim)obj.base.y=-lim;
 }
 function resize(){var w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
   var fovV=cam.fov*Math.PI/180;
   var needW=(viewW+0.22)/(2*Math.tan(fovV/2)*cam.aspect),needH=(viewH+0.22)/(2*Math.tan(fovV/2));
-  cam.position.z=Math.max(needW,needH)/zoom;cam.updateProjectionMatrix();
+  cam.position.z=Math.max(needW,needH/0.62)/zoom;cam.updateProjectionMatrix();
   visH=2*Math.tan(fovV/2)*cam.position.z;visW=visH*cam.aspect;
   clampY();}
 window.addEventListener('resize',resize);window.addEventListener('orientationchange',function(){setTimeout(resize,250)});
