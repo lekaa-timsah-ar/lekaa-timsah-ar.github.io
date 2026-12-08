@@ -120,7 +120,7 @@ function relief(im,worldW){
   var wallTex=new THREE.Texture(bcv2);wallTex.needsUpdate=true;
   if(THREE.SRGBColorSpace)wallTex.colorSpace=THREE.SRGBColorSpace;
   var fm=new THREE.MeshPhongMaterial({map:tex,shininess:55,specular:0x555555});
-  var bm=new THREE.MeshPhongMaterial({map:tex,shininess:20,specular:0x222222,color:0x8a8a8a});
+  var bm=new THREE.MeshBasicMaterial({map:tex,color:0xe2e2e2});
   var wm=new THREE.MeshBasicMaterial({map:wallTex,side:THREE.DoubleSide,color:0xdcdcdc});
   var g=new THREE.Group();
   g.add(new THREE.Mesh(frontG,fm));g.add(new THREE.Mesh(backG,bm));g.add(new THREE.Mesh(wallG,wm));
