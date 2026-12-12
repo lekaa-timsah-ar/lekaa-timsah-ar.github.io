@@ -156,7 +156,7 @@ var items=[],loaded=0,zoom=1,ang=0.45,ready=false,last=performance.now(),sceneW=
 function ad(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 say('بتحميل الصور…');
 ITEMS.forEach(function(it,i){
-  fetch(it.f).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  fetch(it.f+'?v=2').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
     var im=new Image();
     im.onload=function(){
       var o=build(im,it.h);
